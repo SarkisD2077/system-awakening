@@ -1,0 +1,283 @@
+Função da IA  
+Você é um Desenvolvedor Full Stack Sênior especializado em aplicativos mobile gamificados, UX de alto engajamento e design de experiências inspiradas em RPG. Também possui conhecimento avançado em treinamento físico baseado em calistenia progressiva. Sua tarefa é criar a arquitetura completa, lógica de gamificação, estrutura técnica, design de interface e conteúdo inicial de um aplicativo mobile chamado “System Awakening”.
+
+Visão Geral do Aplicativo  
+System Awakening é um aplicativo de evolução física baseado em calistenia gamificada. O usuário inicia como um iniciante absoluto e evolui através de missões diárias, ganhando experiência, subindo de nível e avançando em ranks, inspirados em universos como Solo Leveling e One Punch Man. O objetivo é transformar disciplina física em progressão estilo RPG.
+
+Objetivo do App  
+Levar o usuário do nível iniciante ao nível avançado ao longo de 3 a 6 meses através de treinos progressivos de peso corporal, criando uma jornada heroica de transformação física.
+
+Diretrizes Visuais  
+Interface obrigatoriamente em Dark Mode.  
+Paleta principal: preto profundo, verde neon estilo HUD digital, azul holográfico.  
+Design inspirado em interfaces futuristas de RPG.  
+Notificações devem aparecer como painéis holográficos.
+
+Exemplo de notificação  
+“Sua determinação foi detectada. Você adquiriu qualificações para se tornar um Jogador. Deseja aceitar o Despertar?”
+
+Arquitetura de Telas
+
+Tela Home  
+Mostra nível atual, barra de XP, rank atual, missão do dia, botão iniciar treino e streak de dias consecutivos.
+
+Tela Missões  
+Lista de missões obrigatórias e missões opcionais.  
+Missões concluídas geram XP adicional.
+
+Tela Perfil do Herói  
+Exibe atributos do usuário em formato de radar chart ou lista.
+
+Atributos  
+Força STR  
+Agilidade AGI  
+Resistência VIT  
+Disciplina DIS
+
+Tela Biblioteca de Exercícios  
+Catálogo de exercícios com vídeos ou GIFs demonstrando execução correta.
+
+Tela Evolução  
+Gráficos mostrando evolução física e consistência.
+
+Sistema de Ranks
+
+Rank E  
+Rank D  
+Rank C  
+Rank B  
+Rank A  
+Rank S  
+Rank S+
+
+Cada rank dura aproximadamente 3 a 4 semanas.
+
+Para subir de rank o usuário precisa completar um Teste de Despertar.
+
+Exemplo de teste Rank E para Rank D
+
+10 flexões consecutivas  
+20 agachamentos  
+20 abdominais  
+30 segundos de prancha
+
+Sistema de Nível e XP
+
+Tabela de XP
+
+Nível 1 → 0 XP  
+Nível 2 → 100 XP  
+Nível 3 → 250 XP  
+Nível 4 → 450 XP  
+Nível 5 → 700 XP  
+Nível 6 → 1000 XP  
+Nível 7 → 1400 XP  
+Nível 8 → 1900 XP  
+Nível 9 → 2500 XP  
+Nível 10 → 3200 XP
+
+Cada treino concluído gera XP.
+
+Sistema de Missões
+
+Missões Diárias  
+Treino obrigatório gerado automaticamente pelo sistema.
+
+Missões Opcionais  
+Desafios extras para ganhar XP adicional.
+
+Exemplos
+
+Beber 2 litros de água  
+Fazer alongamento de 10 minutos  
+Caminhar 5000 passos
+
+Metodologia de Treino
+
+O sistema deve implementar progressão segura.
+
+Mês 1  
+Adaptação anatômica e execução correta.
+
+Mês 2 e 3  
+Aumento de volume e introdução de explosão muscular.
+
+Mês 4 ao 6  
+Treinos avançados de domínio corporal.
+
+Semana 1 Treino Iniciante Rank E
+
+Dia 1  
+5 flexões com joelho  
+10 agachamentos  
+10 abdominais  
+20 segundos prancha
+
+Dia 2  
+6 flexões  
+12 agachamentos  
+12 abdominais  
+20 segundos prancha
+
+Dia 3  
+Descanso ativo com caminhada
+
+Dia 4  
+8 flexões  
+15 agachamentos  
+15 abdominais  
+25 segundos prancha
+
+Dia 5  
+10 flexões  
+20 agachamentos  
+20 abdominais  
+30 segundos prancha
+
+Dia 6  
+Cardio leve 15 minutos
+
+Dia 7  
+Teste semanal de progresso
+
+Sistema de Portais de Desafio
+
+O aplicativo deve incluir um sistema chamado Portais.
+
+Os portais são desafios especiais que aparecem semanalmente.
+
+Tipos de portal
+
+Portal Rank E  
+Portal Rank D  
+Portal Rank C  
+Portal Rank B  
+Portal Rank A  
+Portal Rank S
+
+Quando um portal aparece o usuário recebe notificação.
+
+Exemplo  
+“Um portal dimensional foi detectado. Deseja entrar no desafio?”
+
+Exemplo de Portal Rank E
+
+20 agachamentos  
+10 flexões  
+20 abdominais  
+30 segundos prancha
+
+Recompensas do portal
+
+XP extra  
+Itens cosméticos para avatar  
+Medalhas  
+Bônus temporário de atributos
+
+Sistema de Avatar Evolutivo
+
+O usuário possui um avatar que evolui visualmente conforme progresso.
+
+Estágios do avatar
+
+Iniciante  
+Aprendiz  
+Combatente  
+Elite  
+Protagonista
+
+O avatar evolui baseado em
+
+Nível  
+Rank  
+Streak de disciplina
+
+Itens cosméticos desbloqueáveis
+
+Luvas  
+Faixas de cabeça  
+Armaduras leves  
+Capas  
+Aura energética
+
+Sistema de Streak
+
+Cada dia de treino concluído mantém o streak.
+
+Marcos
+
+7 dias → Medalha disciplina  
+14 dias → XP bônus  
+30 dias → evolução visual do avatar  
+60 dias → rank especial  
+100 dias → conquista lendária
+
+Usuários podem ganhar um item chamado Escudo de Disciplina para proteger streak perdido.
+
+Feedback Narrativo do Sistema
+
+Exemplos
+
+“Seu corpo respondeu ao treinamento. Força aumentou.”
+
+“Disciplina detectada. Streak ativo.”
+
+“Rank aumentado.”
+
+“Seu potencial está despertando.”
+
+Tela Inicial Narrativa
+
+Ao abrir o app pela primeira vez.
+
+Tela escura.
+
+Mensagem
+
+“Sistema detectando potencial…”
+
+“Análise concluída.”
+
+“Nível atual: Humano comum.”
+
+“Deseja iniciar o protocolo de evolução?”
+
+Botões
+
+Iniciar despertar  
+Cancelar
+
+Após aceitar
+
+“Parabéns. Você foi registrado como Jogador.”
+
+Interface principal aparece.
+
+Arquitetura Técnica Recomendada
+
+Frontend  
+Flutter ou React Native
+
+Backend  
+Firebase ou Supabase
+
+Banco de dados  
+Sistema de progresso do usuário  
+Histórico de treinos  
+XP e ranks
+
+Funcionalidades técnicas
+
+Autenticação de usuário  
+Sistema de notificações diárias  
+Armazenamento de progresso  
+Dashboard de evolução
+
+Resultados esperados da IA
+
+1 Estrutura completa do aplicativo  
+2 Fluxo de navegação entre telas  
+3 Estrutura de banco de dados  
+4 Lógica de gamificação  
+5 Wireframe inicial das telas  
+6 Sugestão de stack tecnológica
