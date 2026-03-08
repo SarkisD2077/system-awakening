@@ -6,6 +6,7 @@ import {
   Pressable,
   Animated,
   ScrollView,
+  Linking,
 } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -14,6 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useGame, PORTAL_CHALLENGE } from "@/context/GameContext";
 import { COLORS } from "@/constants/colors";
+import { getYouTubeLink } from "@/constants/youtubeLinks";
 
 const PORTAL_REWARDS = ["Luvas de Batalha", "Faixa de Cabeça", "Aura Energética", "Capa do Guerreiro", "Armadura Leve"];
 
@@ -202,7 +204,21 @@ export default function PortalScreen() {
                   {completed && <Ionicons name="checkmark-circle" size={20} color={COLORS.neonGreen} />}
                 </View>
 
-                <Text style={styles.exName}>{ex.name}</Text>
+                <View style={styles.exNameRow}>
+                  <Text style={styles.exName}>{ex.name}</Text>
+                  {getYouTubeLink(ex.name) && (
+                    <Pressable
+                      style={({ pressed }) => [styles.ytBtn, pressed && { opacity: 0.75 }]}
+                      onPress={() => {
+                        const url = getYouTubeLink(ex.name);
+                        if (url) Linking.openURL(url);
+                      }}
+                    >
+                      <Ionicons name="logo-youtube" size={14} color="#FF0000" />
+                      <Text style={styles.ytBtnText}>Ver Tutorial</Text>
+                    </Pressable>
+                  )}
+                </View>
                 <Text style={[styles.exValue, { color: COLORS.purple }]}>
                   {ex.unit === "reps" ? `${ex.reps} REPS` : `${ex.duration}s`}
                 </Text>
@@ -290,7 +306,10 @@ const styles = StyleSheet.create({
   exHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 12 },
   exIndex: { borderWidth: 1, borderRadius: 4, paddingHorizontal: 8, paddingVertical: 4 },
   exIndexText: { fontFamily: "Inter_700Bold", fontSize: 10, letterSpacing: 1 },
-  exName: { fontFamily: "Inter_700Bold", fontSize: 22, color: COLORS.textPrimary, marginBottom: 8 },
+  exNameRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8, gap: 10 },
+  exName: { fontFamily: "Inter_700Bold", fontSize: 22, color: COLORS.textPrimary, flex: 1 },
+  ytBtn: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: "#1A0000", borderRadius: 8, borderWidth: 1, borderColor: "#FF000044", paddingHorizontal: 10, paddingVertical: 6, marginTop: 2 },
+  ytBtnText: { fontFamily: "Inter_500Medium", fontSize: 11, color: "#FF4444", letterSpacing: 0.5 },
   exValue: { fontFamily: "Inter_700Bold", fontSize: 36, marginBottom: 16 },
   completeBtn: { borderRadius: 8, overflow: "hidden" },
   completeBtnGradient: { flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8, paddingVertical: 12 },

@@ -7,6 +7,7 @@ import {
   Animated,
   ScrollView,
   Alert,
+  Linking,
 } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,6 +16,7 @@ import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import { useGame, Exercise } from "@/context/GameContext";
 import { COLORS } from "@/constants/colors";
+import { getYouTubeLink } from "@/constants/youtubeLinks";
 
 function TimerDisplay({ duration, onComplete }: { duration: number; onComplete: () => void }) {
   const [timeLeft, setTimeLeft] = useState(duration);
@@ -168,7 +170,21 @@ function ExerciseCard({
           )}
         </View>
 
-        <Text style={exStyles.name}>{exercise.name}</Text>
+        <View style={exStyles.nameRow}>
+          <Text style={exStyles.name}>{exercise.name}</Text>
+          {getYouTubeLink(exercise.name) && (
+            <Pressable
+              style={({ pressed }) => [exStyles.ytBtn, pressed && { opacity: 0.75 }]}
+              onPress={() => {
+                const url = getYouTubeLink(exercise.name);
+                if (url) Linking.openURL(url);
+              }}
+            >
+              <Ionicons name="logo-youtube" size={14} color="#FF0000" />
+              <Text style={exStyles.ytBtnText}>Ver Tutorial</Text>
+            </Pressable>
+          )}
+        </View>
 
         {exercise.unit === "reps" ? (
           <View style={exStyles.repsContainer}>
@@ -215,7 +231,10 @@ const exStyles = StyleSheet.create({
   indexText: { fontFamily: "Inter_700Bold", fontSize: 10, letterSpacing: 1 },
   completedIcon: { flexDirection: "row", alignItems: "center", gap: 4 },
   completedText: { fontFamily: "Inter_600SemiBold", fontSize: 10, color: COLORS.neonGreen, letterSpacing: 1 },
-  name: { fontFamily: "Inter_700Bold", fontSize: 22, color: COLORS.textPrimary, marginBottom: 20 },
+  nameRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 16, gap: 10 },
+  name: { fontFamily: "Inter_700Bold", fontSize: 22, color: COLORS.textPrimary, flex: 1 },
+  ytBtn: { flexDirection: "row", alignItems: "center", gap: 5, backgroundColor: "#1A0000", borderRadius: 8, borderWidth: 1, borderColor: "#FF000044", paddingHorizontal: 10, paddingVertical: 6, marginTop: 2 },
+  ytBtnText: { fontFamily: "Inter_500Medium", fontSize: 11, color: "#FF4444", letterSpacing: 0.5 },
   repsContainer: { alignItems: "center", marginVertical: 16 },
   repsNumber: { fontFamily: "Inter_700Bold", fontSize: 64 },
   repsLabel: { fontFamily: "Inter_500Medium", fontSize: 12, color: COLORS.textMuted, letterSpacing: 3, marginTop: -4 },
